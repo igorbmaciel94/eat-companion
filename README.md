@@ -10,7 +10,7 @@ A full-stack meal planning companion that parses nutritionist PDF meal plans (in
 | Layer | Technologies |
 |-------|-------------|
 | **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS, Zustand, TanStack Query, Recharts |
-| **Backend** | .NET 9, C#, Clean Architecture, Entity Framework Core, Serilog |
+| **Backend** | .NET 10, C#, Clean Architecture, Entity Framework Core, Serilog |
 | **Database** | PostgreSQL 16 |
 | **AI** | Anthropic Claude API (PDF parsing) |
 | **Infrastructure** | Docker, docker-compose, Nginx |
@@ -43,7 +43,7 @@ eat-companion/
 ## Prerequisites
 
 - **Docker** and **docker-compose** (recommended)
-- Or individually: .NET 9 SDK, Node.js 20+, PostgreSQL 16
+- Or individually: .NET 10 SDK, Node.js 20+, PostgreSQL 16
 - **Anthropic** API key (for PDF import feature)
 
 ## Getting Started
