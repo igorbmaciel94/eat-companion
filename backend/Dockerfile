@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copy project files first for layer caching
@@ -16,12 +16,13 @@ COPY . .
 RUN dotnet publish src/EatCompanion.Api -c Release -o /app/publish --no-restore
 
 # Install EF tools and build migration bundle
-RUN dotnet tool install --global dotnet-ef --version 9.0.*
+RUN dotnet tool install --global dotnet-ef --version 10.0.16
 ENV PATH="$PATH:/root/.dotnet/tools"
 RUN dotnet ef migrations bundle --project src/EatCompanion.Infrastructure --startup-project src/EatCompanion.Api -o /app/publish/efbundle --self-contained
 
 # Runtime image
-FROM mcr.microsoft.com/dotnet/aspnet:9.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+RUN apt-get update && apt-get install -y --no-install-recommends libgssapi-krb5-2 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /app/publish .
 COPY entrypoint.sh .
